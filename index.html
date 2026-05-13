@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero-section" id="hero">
+    <div class="hero-layer"></div>
+    <div class="hero-copy">
+        <span class="eyebrow">PRE-LAUNCH</span>
+        <h1>MUROVDAĞ</h1>
+        <p class="subtitle">Azerbaijan Tactical Mobile Shooter</p>
+        <div class="hero-actions">
+            <a class="btn btn-primary" href="{{ url_for('register') }}">Pre-Register Now</a>
+            <a class="btn btn-secondary" href="#rewards">Launch Rewards</a>
+        </div>
+        <div class="launch-banner">
+            <span>Exclusive skin</span>
+            <span>Bonus coins</span>
+            <span>Founder badge</span>
+        </div>
+    </div>
+</section>
+
+<section class="stats-section" id="rewards">
+    <div class="panel glass-panel">
+        <h2>Launch Rewards</h2>
+        <p>Secure exclusive launch content when you pre-register today.</p>
+        <div class="reward-grid">
+            <div class="reward-card">
+                <h3>Elite Skin</h3>
+                <p>Unlock a premium special forces battle suit.</p>
+            </div>
+            <div class="reward-card">
+                <h3>Bonus Coins</h3>
+                <p>Start with extra battle funds on day one.</p>
+            </div>
+            <div class="reward-card">
+                <h3>Founder Badge</h3>
+                <p>Claim a rare badge reserved for early supporters.</p>
+            </div>
+        </div>
+    </div>
+    <div class="countdown-card glass-panel">
+        <h3>Countdown to Release</h3>
+        <div class="countdown" id="countdown">
+            <div><span id="days">00</span><small>Days</small></div>
+            <div><span id="hours">00</span><small>Hours</small></div>
+            <div><span id="minutes">00</span><small>Minutes</small></div>
+            <div><span id="seconds">00</span><small>Seconds</small></div>
+        </div>
+    </div>
+</section>
+
+<section class="message-section glass-panel">
+    <div>
+        <h2>Mission Briefing</h2>
+        <p>Join the MUROVDAĞ operation. Pre-register now to receive exclusive tactical rewards when the game launches.</p>
+    </div>
+</section>
+
+<section class="contact-section glass-panel">
+    <div class="contact-copy">
+        <h2>Contact the Command</h2>
+        <p>Send us questions or feedback about pre-registration and launch support.</p>
+    </div>
+    <form method="POST" action="{{ url_for('index') }}" class="contact-form">
+        <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}" />
+        <div class="form-field">
+            <label for="contact_name">Name</label>
+            <input type="text" id="contact_name" name="contact_name" placeholder="Your name" required />
+        </div>
+        <div class="form-field">
+            <label for="contact_email">Email</label>
+            <input type="email" id="contact_email" name="contact_email" placeholder="you@example.com" required />
+        </div>
+        <div class="form-field">
+            <label for="contact_subject">Subject</label>
+            <input type="text" id="contact_subject" name="contact_subject" placeholder="Let us know" required />
+        </div>
+        <div class="form-field">
+            <label for="contact_message">Message</label>
+            <textarea id="contact_message" name="contact_message" placeholder="Your message" rows="5" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+    </form>
+</section>
+{% endblock %}

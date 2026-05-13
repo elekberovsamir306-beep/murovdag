@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="form-section glass-panel">
+    <div class="form-header">
+        <h2>Login</h2>
+        <p>Access your MUROVDAĞ pre-registration status or admin dashboard.</p>
+    </div>
+    {% if session.get('username') and not session.get('admin') %}
+    <div class="user-welcome glass-panel">
+        <h3>Thanks for supporting MUROVDAĞ</h3>
+        <p>Your pre-registration is confirmed. Keep an eye on launch updates.</p>
+    </div>
+    {% endif %}
+    <form method="POST" action="{{ url_for('login') }}" class="auth-form">
+        <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}" />
+        <div class="form-field">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" placeholder="Username" required />
+        </div>
+        <div class="form-field">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Password" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Login</button>
+    </form>
+</section>
+{% endblock %}

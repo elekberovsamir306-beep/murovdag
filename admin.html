@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="admin-section glass-panel">
+    <div class="admin-header">
+        <h2>Admin Dashboard</h2>
+        <p>Manage users, review messages, and keep launch operations secure.</p>
+    </div>
+    <div class="admin-actions">
+        <form method="GET" action="{{ url_for('admin_dashboard') }}" class="search-form">
+            <input type="text" name="query" value="{{ query }}" placeholder="Search users or messages" />
+            <button type="submit" class="btn btn-secondary">Search</button>
+        </form>
+        <a class="btn btn-primary" href="{{ url_for('logout') }}">Logout</a>
+    </div>
+    <div class="admin-grid">
+        <div class="admin-card">
+            <h3>Registered Users</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Username</th>
+                            <th>Registered At</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users %}
+                        <tr>
+                            <td>{{ user.id }}</td>
+                            <td>{{ user.fullname }}</td>
+                            <td>{{ user.email }}</td>
+                            <td>{{ user.username }}</td>
+                            <td>{{ user.created_at }}</td>
+                            <td>
+                                <form method="POST" action="{{ url_for('delete_user', user_id=user.id) }}">
+                                    <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}" />
+                                    <button class="btn btn-danger" type="submit">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="6">No users found.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="admin-card">
+            <h3>Messages</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Subject</th>
+                            <th>Message</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for message in messages %}
+                        <tr>
+                            <td>{{ message.name }}</td>
+                            <td>{{ message.email }}</td>
+                            <td>{{ message.subject }}</td>
+                            <td>{{ message.message }}</td>
+                            <td>{{ message.created_at }}</td>
+                            <td>
+                                <form method="POST" action="{{ url_for('delete_message', message_id=message.id) }}">
+                                    <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}" />
+                                    <button class="btn btn-danger" type="submit">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="6">No messages found.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

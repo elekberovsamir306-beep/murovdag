@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MUROVDAĞ | Tactical Mobile Shooter</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="site-header">
+            <div class="brand">
+                <span class="brand-tag">MUROVDAĞ</span>
+                <span class="brand-sub">Azerbaijan Tactical Mobile Shooter</span>
+            </div>
+            <nav class="site-nav">
+                <a href="{{ url_for('index') }}">Home</a>
+                <a href="{{ url_for('register') }}">Pre-Register</a>
+                <a href="{{ url_for('login') }}">Login</a>
+                {% if session.get('admin') %}
+                <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+                {% endif %}
+            </nav>
+        </header>
+        <main class="site-content">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-wrap">
+                        {% for category, message in messages %}
+                            <div class="flash flash-{{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+            {% block content %}{% endblock %}
+        </main>
+        <footer class="site-footer">
+            <p>© MUROVDAĞ Pre-Launch | Azerbaijan Special Forces</p>
+        </footer>
+    </div>
+</body>
+</html>
